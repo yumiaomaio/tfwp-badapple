@@ -114,3 +114,48 @@ ffmpeg -r 30 -f image2 -i workspace/step4_filtered_frames/frame_%06d.png -vcodec
 *   `tool_test_frame_extractor.py`: 另一个提取帧的测试脚本，已被主流程取代。
 
 这些脚本不参与正式的制作流程。
+
+---
+
+## 分析工具
+
+项目 `tools` 目录下提供了一些用于分析和调试的辅助脚本：
+
+### 1. `analyze_npy_file.py`
+
+分析单个 `.npy` 帧列表文件的详细信息。
+
+**使用方法:**
+```bash
+# 分析默认的 step3 输出文件
+python tools/analyze_npy_file.py
+
+# 分析指定路径的文件
+python tools/analyze_npy_file.py path/to/your/file.npy
+```
+
+### 2. `compare_npy_files.py`
+
+比较两个或多个 `.npy` 帧列表文件的异同，并计算相似度。
+
+**使用方法:**
+```bash
+python tools/compare_npy_files.py path/to/file1.npy path/to/file2.npy
+```
+
+### 3. `analyze_image_hsv.py`
+
+分析单张图片的 HSV 色调（Hue）分布，对于确定 `step3` 中的色彩过滤参数非常有用。
+
+**使用方法:**
+```bash
+# 分析图片并显示图表
+python tools/analyze_image_hsv.py path/to/your/image.png
+
+# 不显示图表，只打印数据
+python tools/analyze_image_hsv.py path/to/your/image.png --no-plot
+
+# 将结果保存到 CSV 文件
+python tools/analyze_image_hsv.py path/to/your/image.png --save-csv
+```
+
